@@ -24,6 +24,11 @@ in the library instead, the fitting ones first; type in **Search** to narrow it 
 Pick a texture and click **Apply to …**. Only the selected piece changes; its shape stays
 the same. Presets named *All MAT* paint skin, eyes and lashes in one go.
 
+::: tip Metal clothes and smooth skin in an older scene
+An earlier Layfigure made some clothes metal all over, and left out the pores of the skin. Apply
+their textures once more, or load the piece again.
+:::
+
 ## Eyes and lashes
 
 Genesis 9 eyes and lashes are separate pieces, so they have their own buttons. Click

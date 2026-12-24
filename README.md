@@ -300,7 +300,7 @@ Checks: `blender_smoke`, `match_check`, `tree_check`, `library_check`, `duplicat
 `contact_check`, `timeline_check`, `drag_check`, `walk_check`, `walk_style_check`, `posture_check`,
 `pose_walk_check` (walking off from DAZ base poses: standing, mid-stride, crouching, kneeling,
 seated, flying), `follow_check` (skipped without `LAYFIGURE_TEST_OUTFIT`),
-`eyes_check`, `hands_check`, `cloth_check`, `cloth_layers_check`, `hair_check`, `look_check`, `blend_check`, `speech_check`,
+`eyes_check`, `maps_check` (needs no library), `hands_check`, `cloth_check`, `cloth_layers_check`, `hair_check`, `look_check`, `blend_check`, `speech_check`,
 `emotion_check` and `life_check` (the last three need a Parley voice server), `size_check`.
 `test_dson` skips what needs a special product unless `LAYFIGURE_TEST_OUTFIT`, `LAYFIGURE_TEST_GLOVES` and
 `LAYFIGURE_TEST_GEOMETRY` name one (see its first lines).
@@ -316,8 +316,9 @@ Blender profile is not touched. `LAYFIGURE_LIBRARY` may hold several folders sep
   Joint-corrective morphs driven by bone rotation stay off.
 - Bone scale from dials is applied along the Blender bone's own axes: the part of a DAZ axis
   scale that falls off them (a bone rolled against its DAZ axes) is dropped.
-- HD morph detail, geografts and the full Iray/PBRSkin shader are not reproduced; materials are a Principled BSDF with base colour, roughness, normal and
-  opacity maps.
+- HD morph detail, geografts and the full Iray/PBRSkin shader are not reproduced; materials are a Principled BSDF with base colour, roughness,
+  metallic, normal, detail normal (the pores of a skin) and opacity maps. Bump maps, the strength of a normal map, and
+  the tiling of the maps other than the detail are not read.
 - Layered images (one DAZ map made of several, as Genesis 9 eyes are: the sclera with the
   iris over it; makeup and lipstick over a face) are composited into the cache's `layered/`
   folder, read and written with OpenImageIO, which official Blender bundles, else Pillow; with
