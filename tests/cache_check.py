@@ -94,4 +94,15 @@ finally:
     os.replace = rename
 assert os.listdir(cache) == [], "a file that couldn't be renamed stays behind"
 print("CACHE that can't be written: the index is there all the same")
+
+# A path without a folder is a file in the current one
+here = os.getcwd()
+os.chdir(work)
+try:
+    lf_dson.library.write_cache("bare.json", {"entries": 1})
+    with open("bare.json", encoding="utf-8") as f:
+        assert json.load(f) == {"entries": 1}
+finally:
+    os.chdir(here)
+print("CACHE in the current folder")
 print("CACHE OK")

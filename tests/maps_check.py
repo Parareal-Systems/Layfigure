@@ -127,7 +127,10 @@ assert np.allclose(left, (0.4, 0), atol=0.02) and np.allclose(right, (0.4, 0.3),
 half = slopes({"Normal Map": channel(1, folds)} | detail | {"Detail Weight": channel(0.5)})[1]
 assert np.allclose(half, (0.4, 0.15), atol=0.03), half
 assert np.allclose(slopes({"Normal Map": channel(1, folds)}), (0.4, 0), atol=0.02), "a normal map alone stays as it was"
-for off in ({"Detail Enable": channel(False)}, {"Detail Weight": channel(0)}, {"Detail Normal Map": channel(1, "lost.png")}):
+# DAZ files hold switches as true and false or as 1 and 0; one that says nothing is on
+for on in ({"Detail Enable": channel(1)}, {"Detail Enable": channel(None)}):
+    assert np.allclose(slopes(detail | on)[1], (0, 0.3), atol=0.02), on
+for off in ({"Detail Enable": channel(False)}, {"Detail Enable": channel(0)}, {"Detail Enable": channel(0.0)}, {"Detail Weight": channel(0)}, {"Detail Normal Map": channel(1, "lost.png")}):
     assert seen(make_material(lib, "Off", detail | off), "Normal") is None, off
 
 # Tiled twice across: the first quarter is flat, the second leans, and so on. With the UV map named, and without

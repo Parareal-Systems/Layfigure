@@ -260,7 +260,7 @@ def _normal(lib, nt, bsdf, channels):
         return float(v) if isinstance(v, (int, float)) else default
 
     fine, strength = None, number("Detail Normal Map", 1.0) * number("Detail Weight", 1.0)
-    if detail and detail["image"] and strength > 0.0 and (channels.get("Detail Enable") or {}).get("value") is not False:
+    if detail and detail["image"] and strength > 0.0 and number("Detail Enable", 1.0) != 0.0:
         fine = _image_node(lib, nt, detail["image"], True, -1200)
     if base is None and fine is None:
         return
