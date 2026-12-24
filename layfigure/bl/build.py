@@ -223,6 +223,75 @@ def tint_of(mat):
     return tuple(float(x) for x in t) if t is not None else None
 
 
+def _metal(lib, nt, bsdf, channels):
+    """The metallic weight, times its map. Clothes often have the weight at 1 and a map that is black but for buckles
+    and zips, so without the map they are metal all over."""
+    metal = _first(channels, "Metallic Weight")
+    if not metal or not isinstance(metal["value"], (int, float)):
+        return
+    weight = max(0.0, min(1.0, float(metal["value"])))
+    if metal["image"] and weight > 0.0:
+        node = _image_node(lib, nt, metal["image"], True, 600)
+        if node is None:
+            weight = 0.0                    # nothing says where the metal is
+        else:
+            out = node.outputs["Color"]
+            if weight < 0.999:
+                times = nt.nodes.new("ShaderNodeMath")
+                times.operation, times.location = "MULTIPLY", (-150, 600)
+                times.inputs[1].default_value = weight
+                nt.links.new(out, times.inputs[0])
+                out = times.outputs[0]
+            nt.links.new(out, bsdf.inputs["Metallic"])
+    _set(bsdf, "Metallic", weight)
+
+
+DETAIL_NODE = "Layfigure Detail"
+
+
+def _normal(lib, nt, bsdf, channels):
+    """The normal map and the detail normal map, which has the pores of a skin (Genesis 9 skins often have no other).
+    The detail is tiled by itself; its slopes are added to those of the normal map in tangent space."""
+    normal, detail = _first(channels, "Normal Map"), _first(channels, "Detail Normal Map")
+    base = _image_node(lib, nt, normal["image"], True, -300) if normal and normal["image"] else None
+
+    def number(channel, default):
+        v = (channels.get(channel) or {}).get("value")
+        return float(v) if isinstance(v, (int, float)) else default
+
+    fine, strength = None, number("Detail Normal Map", 1.0) * number("Detail Weight", 1.0)
+    if detail and detail["image"] and strength > 0.0 and number("Detail Enable", 1.0) != 0.0:
+        fine = _image_node(lib, nt, detail["image"], True, -1200)
+    if base is None and fine is None:
+        return
+    nm = nt.nodes.new("ShaderNodeNormalMap")
+    nm.location = (-180, -300)
+    out = (base or fine).outputs["Color"]
+    if fine is not None:
+        fine.name = fine.label = DETAIL_NODE
+        tiles = (number("Detail Horizontal Tiles", 1.0), number("Detail Vertical Tiles", 1.0))
+        if tiles != (1.0, 1.0):
+            scale = nt.nodes.new("ShaderNodeMapping")
+            scale.location = (-620, -1200)
+            scale.inputs["Scale"].default_value = (*tiles, 1.0)
+            nt.links.new(scale.outputs[0], fine.inputs["Vector"])
+        if base is None:
+            nm.inputs["Strength"].default_value = strength
+        else:
+            # base + strength * (detail - flat); a flat normal map is (0.5, 0.5, 1)
+            slopes, both = nt.nodes.new("ShaderNodeVectorMath"), nt.nodes.new("ShaderNodeVectorMath")
+            slopes.operation, slopes.location = "MULTIPLY_ADD", (-150, -1200)
+            slopes.inputs[1].default_value = (strength,) * 3
+            slopes.inputs[2].default_value = (-0.5 * strength, -0.5 * strength, -strength)
+            both.operation, both.location = "ADD", (-150, -600)
+            nt.links.new(fine.outputs["Color"], slopes.inputs[0])
+            nt.links.new(out, both.inputs[0])
+            nt.links.new(slopes.outputs[0], both.inputs[1])
+            out = both.outputs[0]
+    nt.links.new(out, nm.inputs["Color"])
+    nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+
+
 def make_material(lib, name, channels, uv_layer=None):
     mat = bpy.data.materials.new(name)
     try:
@@ -270,18 +339,8 @@ def make_material(lib, name, channels, uv_layer=None):
         node = _image_node(lib, nt, rough["image"], True, 0)
         if node:
             nt.links.new(node.outputs["Color"], bsdf.inputs["Roughness"])
-    metal = _first(channels, "Metallic Weight")
-    if metal and isinstance(metal["value"], (int, float)):
-        _set(bsdf, "Metallic", max(0.0, min(1.0, float(metal["value"]))))
-
-    normal = _first(channels, "Normal Map")
-    if normal and normal["image"]:
-        node = _image_node(lib, nt, normal["image"], True, -300)
-        if node:
-            nm = nt.nodes.new("ShaderNodeNormalMap")
-            nm.location = (-180, -300)
-            nt.links.new(node.outputs["Color"], nm.inputs["Color"])
-            nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+    _metal(lib, nt, bsdf, channels)
+    _normal(lib, nt, bsdf, channels)
 
     alpha = 1.0
     opacity = _first(channels, "Cutout Opacity", "opacity", "Opacity Strength")
@@ -318,12 +377,13 @@ def make_material(lib, name, channels, uv_layer=None):
                 nt.links.new(node.outputs["Color"], bsdf.inputs["Emission Color"])
             mat["layfigure_emissive"] = [float(ev[0]), float(ev[1]), float(ev[2])]
 
-    if uv_layer:
-        uvnode = nt.nodes.new("ShaderNodeUVMap")
-        uvnode.uv_map = uv_layer
-        uvnode.location = (-700, 0)
+    tiled = [n for n in nt.nodes if n.type == "MAPPING"]
+    if uv_layer or tiled:
+        uvnode = nt.nodes.new("ShaderNodeUVMap")          # (without a name it is the UV map that is active for rendering)
+        uvnode.uv_map = uv_layer or ""
+        uvnode.location = (-820, 0)
         for n in nt.nodes:
-            if n.type == "TEX_IMAGE":
+            if n.type == "MAPPING" or n.type == "TEX_IMAGE" and not n.inputs["Vector"].links:
                 nt.links.new(uvnode.outputs["UV"], n.inputs["Vector"])
     mat.diffuse_color = (*color, alpha if transparent else 1.0)
     layers = {name: slot["layers"] for name, slot in channels.items() if slot.get("layers")}

@@ -26,6 +26,7 @@ L=~/LayfigureLibrary:~/LayfigureLibrary/dependencies
 # Pure Python (no Blender): the dson layer
 LAYFIGURE_LIBRARY=$L python3 -I tests/test_dson.py
 LAYFIGURE_LIBRARY=$L python3 -I tests/layered_check.py
+python3 -I tests/cache_check.py
 # Headless Blender: one check
 LAYFIGURE_LIBRARY=$L blender -b --factory-startup --python-exit-code 1 --python tests/walk_check.py
 ```
@@ -93,7 +94,8 @@ DAZ bone rotations are applied in each bone's DAZ frame and converted into the B
 **Library and cache:**
 - Roots come from the add-on preferences plus `LAYFIGURE_LIBRARY` (`common.get_roots`, `common.get_library`).
 - `dson/library.py` resolves library paths case-insensitively across roots, and home-folder roots win on duplicates.
-- The cache root is set in one place, `dson/library.py` `cache_root()`.
+- The cache root is set in one place, `dson/library.py` `cache_root()`. Write JSON into it with `write_cache()`: several
+  Blenders may fill it at once.
 - No machine-specific paths go in code. For example, Blender's bundled node assets are found through `bpy.utils`
   (or `LAYFIGURE_BLENDER_ASSETS`), never `/usr/share/blender/...`.
 - To handle a library edge case, write the general fix and test it with a constructed case, such as two temp roots.

@@ -8,6 +8,7 @@ import numpy as np
 
 from ..dson import applied
 from ..dson.figure import bone_alias, bone_names, conform_to, load_figure
+from ..dson.library import write_cache
 from ..dson.scene import asset_type, find_figure, parse_scene
 from . import build, runtime
 from .common import cache_dir, figure_of, get_library, meshes_of
@@ -274,12 +275,7 @@ def scan(lib):
                             "targets": targets,
                             "folder": os.path.relpath(d, root).replace(os.sep, "/")})
                 kept[rel.lower()] = out[-1]
-    try:
-        with open(cache_file + ".tmp", "w", encoding="utf-8") as f:
-            json.dump(fresh, f)
-        os.replace(cache_file + ".tmp", cache_file)
-    except OSError:
-        pass
+    write_cache(cache_file, fresh)
     out.sort(key=lambda x: (x["folder"].lower(), x["name"].lower()))
     return out
 

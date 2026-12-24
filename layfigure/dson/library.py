@@ -7,10 +7,13 @@ from __future__ import annotations
 
 import gzip
 import json
+import logging
 import os
 from collections import OrderedDict
 from dataclasses import dataclass
 from urllib.parse import unquote
+
+_log = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -176,6 +179,26 @@ def cache_root() -> str:
         return d
     base = os.environ.get("XDG_CACHE_HOME") or os.path.join(os.path.expanduser("~"), ".cache")
     return os.path.join(base, "layfigure")
+
+
+def write_cache(path, data):
+    """Keep ``data`` as JSON for later sessions. It is written under a name of this process's own and renamed when
+    whole, so sessions that fill the same cache at once don't take each other's file away. Whoever calls has the data
+    already: a cache that can't be written (disk full, folder read-only, the file open elsewhere on Windows) is logged,
+    never an error."""
+    tmp = f"{path}.{os.getpid()}.tmp"
+    try:
+        if parent := os.path.dirname(path):
+            os.makedirs(parent, exist_ok=True)
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(data, f, separators=(",", ":"))
+        os.replace(tmp, path)
+    except OSError as e:
+        _log.warning("cache %s not written: %s", path, e)
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
 
 
 def channel_value(ch, default=0.0):
