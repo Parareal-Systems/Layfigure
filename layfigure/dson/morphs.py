@@ -13,7 +13,7 @@ import os
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 
-from .library import Library, parse_url, read_dson
+from .library import Library, parse_url, read_dson, write_cache
 
 INDEX_VERSION = 5
 
@@ -133,11 +133,7 @@ def build_index(lib: Library, morph_dir: str, cache_dir: str | None = None, prog
                 progress(i, len(files))
     index = {"entries": entries, "errors": errors}
     if cache_file:
-        os.makedirs(cache_dir, exist_ok=True)
-        tmp = cache_file + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(index, f, separators=(",", ":"))
-        os.replace(tmp, cache_file)
+        write_cache(cache_file, index)
     return index
 
 

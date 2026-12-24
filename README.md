@@ -143,7 +143,7 @@ docs/          the user guide (VitePress)
   an older import's garment weights on the figure's bones.
 - **Morphs.** A morph index of the figure's `.dsf` files is cached (`LAYFIGURE_CACHE`,
   else `$XDG_CACHE_HOME/layfigure` or `~/.cache/layfigure`:
-  `dson/library.py` cache_root). Dials evaluate through the formula graph; shape keys
+  `dson/library.py` cache_root). Several Blenders can fill the cache at once. Dials evaluate through the formula graph; shape keys
   exist only for dials in use. Fitted items use their own morph of the same name or the
   figure's projected onto them.
 - **Poses.** DAZ rotation channels are applied in each bone's DAZ frame and converted into
@@ -290,6 +290,7 @@ docs/          the user guide (VitePress)
 ```
 LAYFIGURE_LIBRARY=/path/to/library python3 -I tests/test_dson.py
 LAYFIGURE_LIBRARY=/path/to/library python3 -I tests/layered_check.py
+python3 -I tests/cache_check.py          # needs no library
 LAYFIGURE_LIBRARY=... blender -b --factory-startup --python tests/blender_smoke.py
 LAYFIGURE_LIBRARY=... blender -b --factory-startup --python tests/<name>_check.py
 ```
