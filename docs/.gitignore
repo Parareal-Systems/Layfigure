@@ -1,0 +1,6 @@
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
+public/shots/*-full.png
+public/shots/*.json
+public/shots/_frames/

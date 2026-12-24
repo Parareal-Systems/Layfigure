@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+dist/
+*.tmp
+LayfigureLibrary/
+
+# private notes about this machine and its user, never committed
+/USER_SETTINGS.md
+docs/node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
