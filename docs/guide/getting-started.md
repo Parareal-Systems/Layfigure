@@ -12,18 +12,18 @@ character on screen.
   work without this package. It is also enough for this guide and for the tutorials.
 - **A content library**: the folder your DAZ content is in (characters, clothes, hair,
   poses). It usually has folders called `People`, `Runtime` and `data` inside. If your
-  content is still in zip files, the Layfigure Import add-on unpacks it into a library.
+  content is still in zip files, the [Layfigure Import](https://github.com/Parareal-Systems/LayfigureImport/releases/latest) add-on unpacks it into a library.
 - **Optional, for speech:** Parley, a voice server you run on your own computer (see
   [Speech and lip sync](./speech)). Everything else works without it.
 
-The **Layfigure Tutorials** add-on, a separate download, teaches all this step by step inside Blender.
+The [Layfigure Tutorials](https://github.com/Parareal-Systems/LayfigureTutorials/releases/latest) add-on, a separate download, teaches all this step by step inside Blender.
 
 ## Install the add-on
 
 1. Open Blender and go to **Edit › Preferences** (on a Mac: **Blender › Preferences**).
 2. Choose **Get Extensions**, then the small **⌄** menu at the top right, then
    **Install from Disk…**
-3. Pick the file `layfigure-….zip` and click **Install from Disk**.
+3. Pick the file `layfigure-….zip` ([download the newest one](https://github.com/Parareal-Systems/Layfigure/releases/latest)) and click **Install from Disk**.
 4. Still in Preferences, under **Add-ons**, find **Layfigure** and expand it.
 5. Click **+** under *Libraries* and choose your content library folder. You can add more
    than one.

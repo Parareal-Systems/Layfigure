@@ -16,4 +16,3 @@
 
 - [ ] `docs/public/shots/hair.png` shows a store hairstyle and outfit; the other images need only Starter Essentials
       (`render_examples.py` with `DOCS_HAIR`).
-- [ ] Say where to get Parley: the guide names it without a link.
