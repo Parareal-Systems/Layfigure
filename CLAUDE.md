@@ -124,8 +124,9 @@ Two details:
 - Every motion scales with `bl/size.py` `size.factor` (standing height / 1.70 m): lengths by k, speeds by √k.
 
 **Companion repositories**, kept beside this one: LayfigureTutorials (the tutorials add-on) uses the modules in `bl/`
-by name through its `core.mod`, and LayfigureImport uses `dson/`. Neither is imported here; renaming or changing what
-they use breaks them, so change them together.
+by name through its `core.mod`, LayfigureImport uses `dson/`, and LayfigureASTDMod uses `bl.common`, `bl.runtime`,
+`bl.match`, `bl.pose`, `bl.speech` and `dson.scene` by name through its `link.part`. None is imported here; renaming or
+changing what they use breaks them, so change them together.
 
 ## Conventions
 

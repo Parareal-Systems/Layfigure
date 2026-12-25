@@ -12,6 +12,11 @@
 - [ ] The checks that need a window since the project was split up: `duplicate_ui`, `handling_ui`, `ui_screenshot`,
       `wearables_ui`.
 
+## Release
+
+- [ ] Publish what changed since 0.1.0: metal only where its map says so, the pores of skin, and a cache that two
+      Blenders can fill at once. Raise `version` in `layfigure/blender_manifest.toml`; the pipeline does the rest.
+
 ## Guide
 
 - [ ] `docs/public/shots/hair.png` shows a store hairstyle and outfit; the other images need only Starter Essentials
