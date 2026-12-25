@@ -7,7 +7,7 @@ lip-sync any recording.
 
 ## Before you start
 
-The voices come from **Parley**, a separate program: a voice server you run on your own
+The voices come from [Parley](https://github.com/Parareal-Systems/Parley), a separate program: a voice server you run on your own
 computer. It is optional. Without it you can still lip-sync a recording
 ([below](#lip-sync-a-recording)).
 

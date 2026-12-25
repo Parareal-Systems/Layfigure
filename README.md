@@ -22,7 +22,7 @@ README covers the technical side. Its images are regenerated with
 profile) and `docs/scripts/render_examples.py` (walk, posture and hair renders).
 
 Archives and non-standard bundles are not this add-on's job: unpack and convert them into a
-library first.
+library first, for example with [Layfigure Import](https://github.com/Parareal-Systems/LayfigureImport).
 
 ## Build and install
 
@@ -36,7 +36,7 @@ profile, with `LAYFIGURE_LIBRARY` set to `~/LayfigureLibrary/` (and
 throwaway one is deleted when Blender closes. `--no-launch` only builds;
 `tools/try_in_blender.sh <zip>...` opens a session for zips you already have.
 
-The repository's Releases have the zip ready-built. To publish a new one, raise `version` in
+The repository's [Releases](https://github.com/Parareal-Systems/Layfigure/releases/latest) have the zip ready-built. To publish a new one, raise `version` in
 `layfigure/blender_manifest.toml`: the pipeline releases it when that reaches `main`.
 
 Install the zip from Blender: Preferences > Get Extensions > Install from Disk. The manifest
@@ -53,8 +53,8 @@ add-on preferences). Lip-syncing a recording needs no server.
 Genesis 9 Starter Essentials is all the content the guide's screenshots use, except `hair.png` (a store hairstyle and
 outfit).
 
-Two companion projects have repositories of their own: **LayfigureTutorials** (step-by-step tutorials and a sample
-scene, as a second add-on) and **LayfigureImport** (unpacks and converts content into a library). Their scripts expect
+Two companion projects have repositories of their own: [LayfigureTutorials](https://github.com/Parareal-Systems/LayfigureTutorials) (step-by-step tutorials and a sample
+scene, as a second add-on) and [LayfigureImport](https://github.com/Parareal-Systems/LayfigureImport) (unpacks and converts content into a library). Their scripts expect
 the repositories side by side in one folder; nothing here needs either.
 
 ## Layout
